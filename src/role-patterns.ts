@@ -24,15 +24,15 @@ const ROLES: readonly PatternRole[] = ['day', 'comms', 'do', 'conductor', 'rail'
  * two daily sessions are that date after `comms-` or `do-`, such as `comms-wed-14-10-2026`
  * (docs/daily-flow-layout.md). A conductor's name contains
  * `conduct`. A rail is `rail-a`, a batch-prefixed `lh-deps-1013-rail-a`, a handover such as
- * `rail-r2`, or a relaunch such as `rail-c1-2` (issue #28); never `guardrail-a`, `rail-ab` or
- * `rail-2`.
+ * `rail-r2`, or a relaunch such as `rail-c1-2` (issue #28). The letter can be two, as in `rail-ac`,
+ * for a batch that runs past rail z. Never `guardrail-a`, `rail-abc` or `rail-2`.
  */
 export const DEFAULT_PATTERNS: RolePatterns = {
     day: '^(mon|tue|wed|thu|fri|sat|sun)-\\d{2}-\\d{2}-\\d{4}$',
     comms: '^comms-(mon|tue|wed|thu|fri|sat|sun)-\\d{2}-\\d{2}-\\d{4}$',
     do: '^do-(mon|tue|wed|thu|fri|sat|sun)-\\d{2}-\\d{2}-\\d{4}$',
     conductor: 'conduct',
-    rail: '(?:^|-)rail-[a-z]\\d*(?:-\\d+)?$',
+    rail: '(?:^|-)rail-[a-z]{1,2}\\d*(?:-\\d+)?$',
 };
 
 /** Names longer than this are matched on their first `MAX_NAME_LENGTH` characters only. */
