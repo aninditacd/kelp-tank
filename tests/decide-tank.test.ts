@@ -123,60 +123,39 @@ describe('roles from session names', () => {
         );
     });
 
-    it('three letters, or two letters after another word, are not a rail', () => {
-        const names = ['rail-abc', 'lantern-rail-fix', 'guardrail-ab', 'trail-ab', 'rail-ab-notes'];
-        expect(Object.fromEntries(names.map((n) => [n, roleForName(n)]))).toEqual(
-            Object.fromEntries(names.map((n) => [n, 'fish'])),
-        );
-    });
-
-    it('a relaunch suffix does not make a non-rail a rail', () => {
+    it('anything after the whole word rail- is a rail, so a new naming style needs no new rule', () => {
+        // Three fixes each added one more ending a conductor had started using. The rule now stops at `rail-`.
         const names = [
-            'guardrail-a-2',
-            'guardrail-ab-2',
-            'rail-abc-2',
-            'rail-2-2',
-            'rail-a-notes-2',
-            'rail-a-2b',
-            'rail-a-',
-        ];
-        expect(Object.fromEntries(names.map((n) => [n, roleForName(n)]))).toEqual(
-            Object.fromEntries(names.map((n) => [n, 'fish'])),
-        );
-    });
-
-    it('a trailing number does not make a non-rail a rail', () => {
-        const names = [
-            'guardrail-a2',
-            'guardrail-r2',
-            'guardrail-ab2',
-            'rail-abc2',
+            'rail-abc',
             'rail-2',
-            'rail-r2-notes',
+            'lantern-rail-2-2',
+            'lantern-rail-a-2b',
+            'lantern-rail-a-redo',
+            'lantern-rail-fix',
+            'building-lantern-rail-y',
+            'conducting-rail-notes',
+            'Lantern-Rail-A',
+        ];
+        expect(Object.fromEntries(names.map((n) => [n, roleForName(n)]))).toEqual(
+            Object.fromEntries(names.map((n) => [n, 'rail'])),
+        );
+    });
+
+    it('rail inside a longer word, or with no hyphen after it, is not a rail', () => {
+        const names = [
+            'guardrail-a',
+            'guardrail-ab-2',
+            'guardrail-tuning',
+            'trail-b',
             'trail-b2',
+            'rails-a',
+            'railway-a',
+            'rail',
+            'lantern-rail',
         ];
         expect(Object.fromEntries(names.map((n) => [n, roleForName(n)]))).toEqual(
             Object.fromEntries(names.map((n) => [n, 'fish'])),
         );
-    });
-
-    it('a name with rail elsewhere is not a rail', () => {
-        const names = [
-            'guardrail-tuning',
-            'guard-rail-tuning',
-            'guardrail-a',
-            'rail-a-notes',
-            'trail-b',
-            'conducting-lighthouse',
-        ];
-        expect(Object.fromEntries(names.map((n) => [n, roleForName(n)]))).toEqual({
-            'guardrail-tuning': 'fish',
-            'guard-rail-tuning': 'fish',
-            'guardrail-a': 'fish',
-            'rail-a-notes': 'fish',
-            'trail-b': 'fish',
-            'conducting-lighthouse': 'conductor',
-        });
     });
 
     it('a day-like prefix such as wednesday-notes is a fish', () => {

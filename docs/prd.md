@@ -29,7 +29,7 @@ It is a hobby build, with no deadline and no Linear tickets.
 | Comms session | `comms-` and a day name, such as `comms-wed-14-10-2026` (Dita, 16 Nov 2026; see `docs/daily-flow-layout.md`) | Slim clownfish with three black-edged white bands, white fins and a speech bubble |
 | Do session | `do-` and a day name, such as `do-wed-14-10-2026` (Dita, 16 Nov 2026) | Round fantail goldfish with gold fins, a big gold double tail and a sky-blue bow |
 | Conductor | A name containing `conduct` | Round pufferfish with a tiny crown |
-| A conductor's rail | A name ending in `rail-a`, `rail-b` and so on, with one or two letters (`rail-ac`, for a batch that runs past rail z), with or without a batch prefix such as `lh-deps-1013-`. A handover number such as `rail-r2` still counts, and so does a relaunch suffix such as `rail-c1-2` (issue #28) | Very small fish that follow their conductor |
+| A conductor's rail | A name with the whole word `rail-` in it, whatever comes before or after, such as `rail-a`, `lh-deps-1013-rail-r2` or `rail-c1-2`, but not `guardrail-a` (Dita, 14 Dec 2026, after three fixes that each added one more ending) | Very small fish that follow their conductor |
 | Brainstorming | The whole word `brainstorming`, such as `brainstorming-lantern` | Round fish in a starry wizard cap |
 | Building | The whole word `building` | Round fish in a yellow hard hat |
 | Researching | The whole word `researching` | Anglerfish with a glowing lantern |
