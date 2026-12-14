@@ -106,10 +106,35 @@ describe('roles from session names', () => {
         );
     });
 
+    it('a rail with a two-letter name is a rail, with the same suffixes', () => {
+        // A long batch runs past rail z to aa, ab and so on. Names in the shape a live batch produced.
+        const names = [
+            'lantern-v3-rail-ac',
+            'lantern-v3-rail-ad',
+            'lantern-v3-rail-ae',
+            'lantern-v3-rail-af',
+            'rail-ac',
+            'rail-ab2',
+            'rail-ab-2',
+            'lantern-v3-rail-ab2-3',
+        ];
+        expect(Object.fromEntries(names.map((n) => [n, roleForName(n)]))).toEqual(
+            Object.fromEntries(names.map((n) => [n, 'rail'])),
+        );
+    });
+
+    it('three letters, or two letters after another word, are not a rail', () => {
+        const names = ['rail-abc', 'lantern-rail-fix', 'guardrail-ab', 'trail-ab', 'rail-ab-notes'];
+        expect(Object.fromEntries(names.map((n) => [n, roleForName(n)]))).toEqual(
+            Object.fromEntries(names.map((n) => [n, 'fish'])),
+        );
+    });
+
     it('a relaunch suffix does not make a non-rail a rail', () => {
         const names = [
             'guardrail-a-2',
-            'rail-ab-2',
+            'guardrail-ab-2',
+            'rail-abc-2',
             'rail-2-2',
             'rail-a-notes-2',
             'rail-a-2b',
@@ -124,8 +149,8 @@ describe('roles from session names', () => {
         const names = [
             'guardrail-a2',
             'guardrail-r2',
-            'rail-ab',
-            'rail-ab2',
+            'guardrail-ab2',
+            'rail-abc2',
             'rail-2',
             'rail-r2-notes',
             'trail-b2',
